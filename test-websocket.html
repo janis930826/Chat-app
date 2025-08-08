@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>WebSocket Test</title>
+    </head>
+    <body>
+        <h1>WebSocket Test</h1>
+        <div id="messages"></div>
+
+        <script>
+            const ws = new WebSocket("ws://localhost:8181");
+            const messagesDiv = document.getElementById("messages");
+
+            ws.onopen = function () {
+                console.log("Connected to WebSocket");
+                messagesDiv.innerHTML +=
+                    '<p style="color: green;">Connected to WebSocket server</p>';
+            };
+
+            ws.onmessage = function (event) {
+                const data = JSON.parse(event.data);
+                console.log("Received:", data);
+                messagesDiv.innerHTML += `<p><strong>${data.message.from}:</strong> ${data.message.message}</p>`;
+            };
+
+            ws.onerror = function (error) {
+                console.error("WebSocket error:", error);
+                messagesDiv.innerHTML +=
+                    '<p style="color: red;">WebSocket error</p>';
+            };
+
+            ws.onclose = function () {
+                console.log("WebSocket disconnected");
+                messagesDiv.innerHTML +=
+                    '<p style="color: orange;">WebSocket disconnected</p>';
+            };
+        </script>
+    </body>
+</html>

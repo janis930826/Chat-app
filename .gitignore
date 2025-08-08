@@ -1,0 +1,13 @@
+# Node
+node_modules/
+dist/
+.env
+.DS_Store
+
+# Logs
+logs/
+*.log
+
+# IDEs
+.vscode/
+.idea/
